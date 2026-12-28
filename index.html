@@ -1,0 +1,942 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10251f">
+<title>Kübra Abla'ya | İyi ki Doğdun</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --green: #10251f;
+    --green-light: #1b382e;
+    --green-soft: #29483a;
+    --cream: #f3eddf;
+    --gold: #c9a96e;
+    --gold-light: #e5d2a5;
+    --pink: #c99b9b;
+    --text: #e9e2d4;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--green);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+    opacity: .15;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px 22px;
+    position: relative;
+    background:
+        radial-gradient(ellipse at 50% 45%, rgba(53, 88, 66, .35), transparent 60%),
+        linear-gradient(145deg, #0c1d18, #142c23 55%, #0c1b17);
+}
+
+.hero::before,
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border: 1px solid rgba(201,169,110,.12);
+    border-radius: 50%;
+}
+
+.hero::before {
+    top: -170px;
+    left: -120px;
+}
+
+.hero::after {
+    bottom: -180px;
+    right: -120px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    font-size: 10px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(55px, 10vw, 105px);
+    font-weight: 400;
+    color: var(--cream);
+    line-height: .95;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--gold-light);
+    font-style: italic;
+}
+
+.hero-subtitle {
+    max-width: 480px;
+    font-size: 14px;
+    line-height: 2;
+    color: #c4cbbb;
+    font-weight: 300;
+}
+
+.gold-line {
+    width: 65px;
+    height: 1px;
+    background: var(--gold);
+    margin: 35px auto;
+}
+
+.scroll-hint {
+    position: absolute;
+    bottom: 35px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: rgba(229,210,165,.6);
+    animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+}
+
+.music-button {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 100;
+    background: rgba(16,37,31,.9);
+    border: 1px solid rgba(201,169,110,.5);
+    color: var(--gold-light);
+    padding: 12px 17px;
+    border-radius: 30px;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    font-size: 11px;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+.music-button:hover {
+    background: var(--green-soft);
+    transform: translateY(-3px);
+}
+
+/* ZARF */
+
+.envelope-section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 20px;
+    text-align: center;
+    background: #142a22;
+}
+
+.section-label {
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.envelope-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(34px, 6vw, 52px);
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 15px;
+}
+
+.envelope-description {
+    color: #b9c2b5;
+    font-size: 13px;
+    margin-bottom: 55px;
+    line-height: 1.8;
+}
+
+.envelope {
+    position: relative;
+    width: min(340px, 85vw);
+    height: 220px;
+    cursor: pointer;
+    perspective: 1000px;
+    filter: drop-shadow(0 20px 35px rgba(0,0,0,.3));
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #d7c7a6;
+    border-radius: 4px;
+}
+
+.envelope-paper {
+    position: absolute;
+    width: 88%;
+    height: 88%;
+    background: #f5eddd;
+    left: 6%;
+    top: 5%;
+    border-radius: 3px;
+    transition: transform 1s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #526354;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    font-style: italic;
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    background: #c9b58e;
+    clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+    border-radius: 4px;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60%;
+    background: #dfd0b1;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top;
+    transition: transform .8s ease;
+    z-index: 3;
+}
+
+.seal {
+    position: absolute;
+    z-index: 4;
+    left: 50%;
+    top: 52%;
+    transform: translate(-50%, -50%);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #9a5652;
+    color: #f2d9c3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    box-shadow: 0 3px 10px rgba(0,0,0,.2);
+    transition: opacity .3s;
+}
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+.envelope.open .envelope-paper {
+    transform: translateY(-125px);
+    transition-delay: .5s;
+}
+
+.envelope.open .seal {
+    opacity: 0;
+}
+
+.envelope.open {
+    cursor: default;
+}
+
+.open-button {
+    margin-top: 45px;
+    border: 1px solid var(--gold);
+    background: transparent;
+    color: var(--gold-light);
+    padding: 14px 30px;
+    border-radius: 2px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.open-button:hover {
+    background: var(--gold);
+    color: var(--green);
+}
+
+.open-button:disabled {
+    opacity: .5;
+    cursor: default;
+}
+
+/* MEKTUP */
+
+.letter-section {
+    display: none;
+    background: var(--cream);
+    color: #354238;
+    padding: 100px 22px;
+    position: relative;
+}
+
+.letter-section.visible {
+    display: block;
+    animation: fadeIn 1.2s ease both;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.letter {
+    max-width: 760px;
+    margin: auto;
+    padding: clamp(25px, 6vw, 70px);
+    border: 1px solid rgba(150,130,90,.3);
+    position: relative;
+}
+
+.letter::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 1px solid rgba(150,130,90,.12);
+    pointer-events: none;
+}
+
+.letter-top {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.letter-top .small {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #9b8354;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.letter-top h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(39px, 7vw, 60px);
+    font-weight: 500;
+    color: #344638;
+}
+
+.letter-content p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(19px, 2.7vw, 22px);
+    line-height: 1.9;
+    margin-bottom: 25px;
+    color: #465448;
+}
+
+.letter-content p:first-child::first-letter {
+    font-size: 55px;
+    float: left;
+    line-height: .8;
+    padding-right: 8px;
+    color: #a78955;
+}
+
+.letter-signature {
+    margin-top: 55px;
+    text-align: right;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    font-style: italic;
+    color: #8a7047;
+}
+
+/* DİĞER BÖLÜMLER */
+
+.message-section {
+    padding: 110px 22px;
+    background:
+        radial-gradient(ellipse at 50% 50%, rgba(48,79,59,.35), transparent 65%),
+        #10251f;
+}
+
+.message-inner {
+    max-width: 780px;
+    margin: auto;
+    text-align: center;
+}
+
+.message-inner h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: clamp(38px, 7vw, 60px);
+    color: var(--cream);
+    margin-bottom: 35px;
+}
+
+.message-inner p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(19px, 2.5vw, 23px);
+    line-height: 1.9;
+    color: #c9d0c5;
+    margin-bottom: 25px;
+}
+
+.quote-section {
+    padding: 100px 25px;
+    text-align: center;
+    background: #1b382e;
+}
+
+.quote-mark {
+    color: var(--gold);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 75px;
+    line-height: .8;
+}
+
+.quote-section p {
+    max-width: 700px;
+    margin: 25px auto;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(25px, 4vw, 38px);
+    line-height: 1.5;
+    color: var(--cream);
+    font-style: italic;
+}
+
+.quote-author {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.final-section {
+    min-height: 75vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 100px 22px;
+    background: linear-gradient(145deg, #0d1e18, #1b382e);
+}
+
+.final-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(55px, 10vw, 90px);
+    font-weight: 400;
+    color: var(--cream);
+    line-height: 1;
+    margin-bottom: 30px;
+}
+
+.final-section h2 span {
+    display: block;
+    color: var(--gold-light);
+    font-style: italic;
+}
+
+.final-section p {
+    max-width: 520px;
+    color: #c4cbbb;
+    line-height: 2;
+    font-size: 14px;
+}
+
+.final-heart {
+    color: var(--pink);
+    font-size: 25px;
+    margin-top: 35px;
+}
+
+footer {
+    background: #0b1914;
+    text-align: center;
+    padding: 25px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: rgba(229,210,165,.45);
+}
+
+/* SCROLL ANİMASYONU */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* PARILTILAR */
+
+.sparkle {
+    position: fixed;
+    width: 3px;
+    height: 3px;
+    background: var(--gold-light);
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0;
+    animation: sparkle 5s linear infinite;
+}
+
+@keyframes sparkle {
+    0% { opacity: 0; transform: translateY(20px) scale(.5); }
+    30% { opacity: .7; }
+    70% { opacity: .4; }
+    100% { opacity: 0; transform: translateY(-100px) scale(1.5); }
+}
+
+@media (max-width: 600px) {
+    .letter {
+        padding: 30px 23px;
+    }
+
+    .letter-content p {
+        line-height: 1.8;
+    }
+
+    .envelope {
+        transform: scale(.9);
+    }
+
+    .music-button {
+        right: 12px;
+        bottom: 12px;
+        font-size: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="backgroundMusic" loop preload="auto">
+    <source src="assets/music/emotional-piano.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-button" id="musicButton" onclick="toggleMusic()">
+    ♫ Müziği durdur
+</button>
+
+<section class="hero">
+    <div class="eyebrow">Küçük bir sürpriz, büyük bir teşekkür</div>
+
+    <h1>
+        İyi ki
+        <span>Doğdun.</span>
+    </h1>
+
+    <div class="gold-line"></div>
+
+    <p class="hero-subtitle">
+        Bazı insanlar hayatımıza girdikten sonra
+        bazı şeyleri anlatmak biraz daha kolaylaşır.
+        Bu sayfa da onlardan birine...
+    </p>
+
+    <div class="scroll-hint">AŞAĞI KAYDIR</div>
+</section>
+
+<section class="envelope-section" id="envelopeSection">
+    <div class="section-label">Sana özel hazırlandı</div>
+
+    <h2 class="envelope-heading">Açılmayı bekleyen bir mektup</h2>
+
+    <p class="envelope-description">
+        İçinde söylemek istediğim birkaç şey var.<br>
+        Hazır olduğunda açabilirsin.
+    </p>
+
+    <div class="envelope" id="envelope">
+        <div class="envelope-back"></div>
+
+        <div class="envelope-paper">
+            Kübra Abla'ya...
+        </div>
+
+        <div class="envelope-front"></div>
+        <div class="envelope-flap"></div>
+
+        <div class="seal">K</div>
+    </div>
+
+    <button class="open-button" id="openButton" onclick="openLetter()">
+        Mektubu aç
+    </button>
+</section>
+
+<section class="letter-section" id="letterSection">
+    <div class="letter">
+        <div class="letter-top">
+            <div class="small">Kalpten gelen birkaç satır</div>
+            <h2>Sevgili Kübra Abla,</h2>
+        </div>
+
+        <div class="letter-content">
+
+            <p>
+                Öncelikle doğum günün kutlu olsun. Belki bu sayfayı tam
+                doğum gününde hazırlayamadım, belki biraz geç kaldım ama
+                yine de sana içimden geçenleri anlatmak istedim. Çünkü
+                bazı insanlara sadece doğum günlerinde güzel şeyler
+                söylemek yetmiyor. Onlara hayatımızdaki yerlerini,
+                bazen farkında bile olmadan bizim için ne kadar önemli
+                olduklarını da anlatmak gerekiyor. Ben de bu sayfayı
+                biraz bunun için hazırladım.
+            </p>
+
+            <p>
+                Aslında nereden başlayacağımı çok bilmiyorum. Sana
+                teşekkür etmek istediğim birçok şey var ama bunların
+                hepsini birkaç cümleye sığdırmak istemedim. Çünkü benim
+                için değerli olan şeyler bazen dışarıdan bakıldığında
+                çok küçük görünebilir. Bir konuşma, bir soru, bir
+                dinleyiş ya da insanın kendisini açıklamak zorunda
+                kalmadan anlaşılabildiğini hissetmesi... Ama bazen
+                insanın aklında en çok kalan şeyler tam da bunlar oluyor.
+            </p>
+
+            <p>
+                Seni benim için özel yapan şeylerden biri, bir şey
+                anlattığımda hemen yargılamaya çalışmaman. Her zaman
+                doğru şeyleri yaptığımı söylemiyorum. Hatalarım da
+                oluyor, yanlış kararlar verdiğim zamanlar da. Ama
+                bunlardan birini yaptığımda sadece kızılacak biri
+                olarak görülmek istemiyorum. Bazen insanın neden öyle
+                davrandığının da anlaşılmasına ihtiyacı oluyor.
+            </p>
+
+            <p>
+                Okula gitmediğim zamanları hatırlıyorum. Birçok insan
+                böyle bir durumda önce kızmayı, tepki göstermeyi ya da
+                doğrudan ne kadar yanlış yaptığımı anlatmayı tercih
+                edebilirdi. Sen ise benimle oturup konuşmayı, neden
+                böyle yaptığımı sormayı ve gerçekten dinlemeyi seçtin.
+                Belki senin açısından sıradan bir konuşmaydı ama benim
+                açımdan öyle değildi. Çünkü o an sadece yaptığım şeyin
+                konuşulmadığını, benim de anlaşılmaya çalışıldığımı
+                hissettim.
+            </p>
+
+            <p>
+                Bence aradaki fark tam olarak bu. Birine yanlışını
+                söylemek kolay ama onun neden o noktaya geldiğini
+                anlamaya çalışmak her zaman o kadar kolay değil.
+                Sen bunu yaptığında kendimi savunmak zorunda
+                hissetmeden konuşabildim. Ne düşündüğümü anlatabildim.
+                Bazen insanın ihtiyacı olan şeyin büyük nasihatler
+                değil, gerçekten dinleyen birinin varlığı olduğunu
+                o zaman daha iyi anladım.
+            </p>
+
+            <p>
+                Bir de sana anlattığım, belki başkasına anlatmakta
+                zorlanacağım şeyler var. Ayrıldığım kız arkadaşıma
+                yazdığım şiirleri, ona söylemek isteyip de
+                söyleyemediğim şeyleri, o dönem içimde birikenleri
+                seninle paylaşabildim. Bunlar benim için öyle kolay
+                anlatılabilecek şeyler değildi. Yazdığım şeyleri
+                başkasının görmesini istemeyebilirdim. Çünkü insan
+                bazen kendi yazdıklarını bile bir başkasına
+                göstermeye çekiniyor.
+            </p>
+
+            <p>
+                Ama sana gösterebildim. Yazdıklarımı okurken beni
+                küçümseyeceğini, dalga geçeceğini ya da hissettiklerimi
+                önemsiz göreceğini düşünmedim. İçimden geçenleri
+                anlatabildiğim gibi yazdıklarımı da paylaşabildim.
+                Belki o şiirler benim için sadece birkaç satırdan
+                ibaret değildi. O dönem söyleyemediğim, içimde
+                tuttuğum ve kelimelere dökmeye çalıştığım şeylerdi.
+                Bunları seninle paylaşabilmek benim için gerçekten
+                değerliydi.
+            </p>
+
+            <p>
+                Bazen bir insanın yanında rahat hissetmek için
+                saatlerce konuşmaya ya da sürekli güzel vakit
+                geçirmeye gerek olmuyor. Bazen sadece aklından
+                geçenleri anlatabileceğini bilmek yetiyor.
+                Ben senin yanında bunu hissediyorum. Her şeyi
+                toparlayıp düzgün cümleler kurmak zorunda değilim.
+                Bazen kafam karışıkken de, bir şeye üzülmüşken de,
+                ne düşündüğümü tam olarak bilmezken de konuşabiliyorum.
+            </p>
+
+            <p>
+                Bunu herkesle yaşayabilen biri değilim. Bazı şeyleri
+                anlatmak için insanın karşısındaki kişiye güvenmesi
+                gerekiyor. Seninle zaman içinde böyle bir güven
+                oluştu. Belki bunu her zaman açıkça söylemedim,
+                belki de bazen ne kadar değer verdiğimi yeterince
+                belli edemedim. Ama bilmeni isterim ki benim için
+                yaptığın küçük ya da büyük şeylerin hepsinin bir
+                karşılığı var.
+            </p>
+
+            <p>
+                Hayatıma sonradan dahil olmuş olsan da zamanla
+                benim için yalnızca aileden biri olmanın ötesinde,
+                konuşabildiğim, bir şeyleri paylaşabildiğim ve
+                kendimi rahat hissedebildiğim biri oldun. Bunun
+                benim için ne kadar kıymetli olduğunu anlatmak
+                kolay değil. Çünkü insan bazen kendisini anlayan
+                birinin varlığını o kişi hayatında olana kadar
+                ne kadar özlediğini bile fark etmiyor.
+            </p>
+
+            <p>
+                Sana her zaman her şeyi anlatamayabilirim. Bazen
+                kendi içime kapanabilirim, bazen konuşmak yerine
+                susmayı tercih edebilirim. Ama bunların hiçbiri
+                sana değer vermediğim anlamına gelmiyor. Aksine,
+                seninle paylaşabildiğim şeyleri ve bana gösterdiğin
+                anlayışı gerçekten önemsiyorum. Bunu bir doğum günü
+                mesajının içine sığdırmaya çalışmak bile biraz zor.
+            </p>
+
+            <p>
+                Umarım yeni yaşında senin de kendini rahatça
+                anlatabildiğin, yorulduğunda dinlenebildiğin,
+                mutlu olduğunda bunu gönlünce yaşayabildiğin
+                güzel günlerin olur. Her zaman başkalarını
+                düşündüğün kadar kendini de düşünürsün. Hayat
+                karşına güzel insanlar, güzel fırsatlar ve
+                beklemediğin kadar mutlu anlar çıkarır.
+            </p>
+
+            <p>
+                İyi ki doğdun Kübra Abla. İyi ki hayatımdasın
+                ve iyi ki zamanla böyle konuşabildiğim,
+                güvenebildiğim biri oldun. Belki her zaman
+                söylemiyorum ama benim için gerçekten değerlisin.
+                Umarım bu küçük sürpriz sana bunu biraz olsun
+                hissettirebilir.
+            </p>
+
+        </div>
+
+        <div class="letter-signature">
+            İyi ki varsın...
+        </div>
+    </div>
+</section>
+
+<section class="message-section">
+    <div class="message-inner reveal">
+        <div class="section-label">Biraz da gelecekten bahsedelim</div>
+
+        <h2>Yeni yaşın sana güzel şeyler getirsin.</h2>
+
+        <p>
+            Umarım bu yaşında geriye dönüp baktığında yüzünde
+            güzel bir tebessüm oluşturacak birçok anın olur.
+            Uzun zamandır beklediğin şeyler gerçekleşir,
+            emek verdiğin şeylerin karşılığını alırsın.
+        </p>
+
+        <p>
+            Bazen her şey istediğimiz gibi gitmeyebilir.
+            Yorulduğumuz, sıkıldığımız, ne yapacağımızı
+            bilemediğimiz zamanlar olabilir. Ama umarım
+            böyle zamanların ardından seni yeniden mutlu
+            edecek güzel başlangıçlar gelir.
+        </p>
+
+        <p>
+            Kendine ayırdığın zamanların, içten gelen
+            kahkahaların, huzurlu günlerin ve güzel
+            anıların bol olduğu bir yaş olsun.
+        </p>
+    </div>
+</section>
+
+<section class="quote-section">
+    <div class="reveal">
+        <div class="quote-mark">“</div>
+
+        <p>
+            Bazı insanlar sana ne yapman gerektiğini
+            söylemek yerine, önce seni anlamaya çalışır.
+            Bence en kıymetlisi de budur.
+        </p>
+
+        <div class="quote-author">Kübra Abla'ya</div>
+    </div>
+</section>
+
+<section class="final-section">
+    <div class="section-label">Son bir kez...</div>
+
+    <h2>
+        İyi ki
+        <span>varsın.</span>
+    </h2>
+
+    <p>
+        Bu sayfa belki küçük bir doğum günü sürprizi.
+        Ama içindeki sözler gerçekten söylemek istediğim
+        şeyler. Umarım yeni yaşın, senin de kalbin kadar
+        güzel geçer.
+    </p>
+
+    <div class="final-heart">♡</div>
+</section>
+
+<footer>
+    SENİN İÇİN, KÜBRA ABLA
+</footer>
+
+<script>
+const music = document.getElementById("backgroundMusic");
+const musicButton = document.getElementById("musicButton");
+
+let musicPlaying = false;
+let letterOpened = false;
+
+async function startMusic() {
+    try {
+        await music.play();
+        musicPlaying = true;
+        musicButton.textContent = "♫ Müziği durdur";
+    } catch (error) {
+        musicPlaying = false;
+        musicButton.textContent = "♫ Müziği başlat";
+    }
+}
+
+function toggleMusic() {
+    if (musicPlaying) {
+        music.pause();
+        musicPlaying = false;
+        musicButton.textContent = "♫ Müziği başlat";
+    } else {
+        startMusic();
+    }
+}
+
+function openLetter() {
+    if (letterOpened) return;
+
+    letterOpened = true;
+
+    const envelope = document.getElementById("envelope");
+    const button = document.getElementById("openButton");
+    const letter = document.getElementById("letterSection");
+
+    // Müzik mektup açılırken başlar.
+    startMusic();
+
+    envelope.classList.add("open");
+    button.disabled = true;
+    button.textContent = "Mektup açılıyor...";
+
+    setTimeout(() => {
+        letter.classList.add("visible");
+
+        letter.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+        button.textContent = "Mektup açıldı";
+    }, 1200);
+}
+
+/* Kaydırma animasyonları */
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+        }
+    });
+}, {
+    threshold: 0.15
+});
+
+document.querySelectorAll(".reveal").forEach(el => {
+    observer.observe(el);
+});
+
+/* Arka plan parıltıları */
+
+function createSparkles() {
+    for (let i = 0; i < 22; i++) {
+        const sparkle = document.createElement("div");
+        sparkle.classList.add("sparkle");
+
+        sparkle.style.left = Math.random() * 100 + "vw";
+        sparkle.style.top = Math.random() * 100 + "vh";
+        sparkle.style.animationDelay = Math.random() * 5 + "s";
+        sparkle.style.animationDuration = (4 + Math.random() * 5) + "s";
+
+        document.body.appendChild(sparkle);
+    }
+}
+
+createSparkles();
+
+/* Müzik durumu değişirse butonu güncelle */
+
+music.addEventListener("pause", () => {
+    musicPlaying = false;
+    musicButton.textContent = "♫ Müziği başlat";
+});
+
+music.addEventListener("play", () => {
+    musicPlaying = true;
+    musicButton.textContent = "♫ Müziği durdur";
+});
+</script>
+
+</body>
+</html>
