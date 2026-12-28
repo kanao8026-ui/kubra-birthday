@@ -30,15 +30,35 @@
 }
 
 html {
+    min-height: 100%;
+    width: 100%;
     scroll-behavior: smooth;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-text-size-adjust: 100%;
+    -webkit-overflow-scrolling: touch;
 }
 
 body {
     background: var(--green);
     color: var(--text);
     font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    min-height: 100svh;
+    height: auto;
+    width: 100%;
+    margin: 0;
     overflow-x: hidden;
+    overflow-y: visible;
+    position: relative;
+    touch-action: pan-y;
 }
+
+/* Mobil tarayıcılarda sayfanın doğal dikey kaydırmasını koru. */
+body, main, section {
+    overscroll-behavior-y: auto;
+}
+
 
 body::before {
     content: "";
@@ -534,6 +554,33 @@ footer {
 }
 
 @media (max-width: 600px) {
+    html, body {
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        height: auto !important;
+        min-height: 100%;
+        touch-action: pan-y !important;
+    }
+
+    .hero {
+        min-height: 100vh;
+        min-height: 100svh;
+        padding-top: 70px;
+        padding-bottom: 90px;
+    }
+
+    .envelope-section {
+        min-height: 100vh;
+        min-height: 100svh;
+        padding-top: 70px;
+        padding-bottom: 70px;
+    }
+
+    .letter-section {
+        padding: 65px 14px;
+        scroll-margin-top: 12px;
+    }
+
     .letter {
         padding: 30px 23px;
     }
@@ -882,9 +929,12 @@ function openLetter() {
     setTimeout(() => {
         letter.classList.add("visible");
 
-        letter.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
+        // Mobil Safari/Chrome dahil doğal sayfa kaydırmasını kullan.
+        requestAnimationFrame(() => {
+            letter.scrollIntoView({
+                behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+                block: "start"
+            });
         });
 
         button.textContent = "Mektup açıldı";
